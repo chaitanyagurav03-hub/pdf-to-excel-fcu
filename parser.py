@@ -10,9 +10,7 @@ def extract_fcu_data(pdf_path):
     records = []
 
     with pdfplumber.open(pdf_path) as pdf:
-        text = "
-".join(page.extract_text() or "" for page in pdf.pages)
-
+        text = "\n".join(page.extract_text() or "" for page in pdf.pages)
     units = re.split(r"FCU-TYP\d+", text)
     unit_numbers = re.findall(r"FCU-TYP\d+", text)
 
